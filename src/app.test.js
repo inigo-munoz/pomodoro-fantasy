@@ -1271,6 +1271,31 @@ describe('createApp block reminders', () => {
       });
     });
 
+    // Starting over is reachable from anywhere in a round, here the second focus block running.
+    it('starts the round over after a yes: session 1, full time, stopped, notice taken back, saved', () => {
+      launch();
+      click('start');
+      vi.advanceTimersByTime(ONE_BLOCK_MS);
+      click('break');
+      vi.advanceTimersByTime(ONE_BLOCK_MS);
+      click('start');
+      vi.advanceTimersByTime(10_000);
+      reminders.cancelScheduled.mockClear();
+      click('reset');
+      expect(reminders.cancelScheduled).not.toHaveBeenCalled();
+      click('confirm-reset');
+      expect(reminders.cancelScheduled).toHaveBeenCalledTimes(1);
+      expect(reminders.release).toHaveBeenCalled();
+      expect(root.querySelector('.timer-display').textContent.trim()).toBe('01:00');
+      expect(root.querySelector('[data-action="start"]')).not.toBeNull();
+      expect(root.querySelector('[data-action="reset"]')).toBeNull();
+      expect(root.querySelector('.phase-label').textContent).toContain('Session 1 of 2');
+      const saved = JSON.parse(window.localStorage.getItem(config.storageKey)).timer;
+      expect(saved).toMatchObject({ mode: 'work', running: false, remaining: 60, completedWork: 0 });
+      vi.advanceTimersByTime(ONE_BLOCK_MS);
+      expect(root.querySelector('.timer-display').textContent.trim()).toBe('01:00');
+    });
+
     it('takes the notice back on pause, and schedules it again for the new end on resume', () => {
       launch();
       click('start');

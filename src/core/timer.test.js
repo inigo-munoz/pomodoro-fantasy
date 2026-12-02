@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   createTimerState, start, pause, tick, advance, isBreak, secondsForMode,
+  reset, isFreshRound,
 } from './timer.js';
 import { config } from '../data/config.js';
 
@@ -226,5 +227,43 @@ describe('cycle defaults', () => {
     expect(config.durations.longBreakPresets).toEqual([10, 15, 20]);
     expect(config.durations.sessionsPresets).toEqual([2, 3, 4, 5]);
     expect(config.durations.sessionsRange).toEqual({ min: 1, max: 10 });
+  });
+
+  describe('reset', () => {
+    const cycleSettings = { workMinutes: 1, breakMinutes: 1, longBreakMinutes: 3, sessionsBeforeLongBreak: 4 };
+
+    it('takes a round left in the long break back to session 1, focus, full time, stopped', () => {
+      let s = createTimerState(cycleSettings);
+      for (let i = 0; i < 7; i += 1) s = advance(s); // four focus blocks and three short breaks
+      s = start(s, T0);
+      expect(s.mode).toBe('longBreak');
+      const r = reset(s);
+      expect(r).toMatchObject({
+        mode: 'work', running: false, remaining: 60, endsAt: null, completedWork: 0, roundComplete: false,
+      });
+      expect(r.longBreakSeconds).toBe(180);
+      expect(r.sessionsBeforeLongBreak).toBe(4);
+    });
+
+    it('stops a running focus block and gives back its full time', () => {
+      const s = start(advance(advance(createTimerState(cycleSettings))), T0);
+      const r = reset(tick(s, T0 + 20_000).state);
+      expect(r).toMatchObject({ mode: 'work', running: false, remaining: 60, endsAt: null, completedWork: 0 });
+    });
+
+    it('a fresh round has nothing to reset; anything further in does', () => {
+      const fresh = createTimerState(cycleSettings);
+      expect(isFreshRound(fresh)).toBe(true);
+      expect(isFreshRound(start(fresh, T0))).toBe(false);
+      expect(isFreshRound(pause(start(fresh, T0), T0 + 5_000))).toBe(false);
+      expect(isFreshRound(advance(fresh))).toBe(false);
+      expect(isFreshRound(advance(advance(fresh)))).toBe(false);
+      // After the long break the next round starts on its own: nothing to reset there either.
+      let s = fresh;
+      for (let i = 0; i < 8; i += 1) s = advance(s);
+      expect(s).toMatchObject({ mode: 'work', roundComplete: true });
+      expect(isFreshRound(s)).toBe(true);
+      expect(isFreshRound(reset(s))).toBe(true);
+    });
   });
 });

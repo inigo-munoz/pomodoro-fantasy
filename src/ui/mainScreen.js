@@ -4,7 +4,7 @@ import { art, assetUrl } from './art.js';
 import { coinCounter } from './coinCounter.js';
 import { themedIcon, localizeIcons } from './themedIcon.js';
 import { backButton } from './backButton.js';
-import { isBreak } from '../core/timer.js';
+import { isBreak, isFreshRound } from '../core/timer.js';
 
 const fmt = (seconds) => {
   const m = Math.floor(seconds / 60);
@@ -231,6 +231,11 @@ export const renderMainScreen = (ctx) => {
   } else {
     controls.appendChild(button(idleLabel(timerState, t), 'start', ctx.onStart, 'primary', drawnIcon(PLAY)));
   }
+  // A round left half done can be started over, but never by one stray tap: it asks first.
+  if (ctx.onReset && !isFreshRound(timerState)) {
+    controls.appendChild(button(t('main.reset'), 'reset',
+      () => confirmReset(section, ctx.onReset, t), 'secondary', drawnIcon(RESTART)));
+  }
 
   section.querySelector('[data-action="mute"]').addEventListener('click', ctx.onToggleMute);
   section.querySelector('[data-action="shop"]').addEventListener('click', ctx.onShop);
@@ -252,6 +257,32 @@ export const updateMainScreen = (section, { timerState }) => {
 // pushed the button out of shape, and screen readers read them aloud.
 const PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+const RESTART = '<svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg>';
+
+// The same card as the exact-alarms prompt: a title, one line, Yes and No.
+const confirmReset = (section, onReset, t) => {
+  const overlay = document.createElement('div');
+  overlay.className = 'level-up-overlay confirm-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', t('main.resetTitle'));
+  const card = document.createElement('div');
+  card.className = 'unlock-card';
+  const heading = document.createElement('p');
+  heading.className = 'unlock-title';
+  heading.textContent = t('main.resetTitle');
+  const body = document.createElement('p');
+  body.textContent = t('main.resetBody');
+  const close = () => overlay.remove();
+  card.append(
+    heading, body,
+    button(t('main.resetYes'), 'confirm-reset', () => { close(); onReset(); }),
+    button(t('main.resetNo'), 'cancel-reset', close, 'secondary'),
+  );
+  overlay.appendChild(card);
+  section.appendChild(overlay);
+};
+
 const drawnIcon = (svg) => {
   const icon = document.createElement('span');
   icon.className = 'btn-icon';
