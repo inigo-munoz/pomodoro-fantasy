@@ -645,6 +645,8 @@ body {
 }
 
 /* Timer controls: icon and label centred on one line, so every state keeps the same shape. */
+/* With Start over under the main button, the two stack in the middle like the single one did. */
+.controls { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .controls .big-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; line-height: 1.2; }
 .btn-icon { display: inline-flex; align-items: center; }
 .controls .big-btn .art-img { width: 1.4em; height: 1.4em; }

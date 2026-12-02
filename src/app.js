@@ -30,7 +30,7 @@ import { renderUnlockLair } from './ui/unlockLairScreen.js';
 import { renderSettingsScreen } from './ui/settingsScreen.js';
 import { showLevelUp } from './ui/levelUp.js';
 import { showExactAlarmsPrompt } from './ui/exactAlarmsPrompt.js';
-import { createTimerState, start, pause, tick, advance, secondsForMode, isBreak } from './core/timer.js';
+import { createTimerState, start, pause, tick, advance, reset, secondsForMode, isBreak } from './core/timer.js';
 import { grantWorkReward, buyFood, leveledUp, dragonXp } from './core/game.js';
 import { currentLevel } from './core/dragon.js';
 import { petSound } from './core/petSound.js';
@@ -187,7 +187,7 @@ export const createApp = (root, {
     screens.set('main', renderMainScreen({
       state, dragon, xp: dragonXp(state), timerState, lastReward, theme,
       lairPrice: config.lairUnlockPrice,
-      onStart, onPause, onBreak, onShop, onLair, onRecord, onSettings, onToggleMute, questNews, t,
+      onStart, onPause, onBreak, onReset, onShop, onLair, onRecord, onSettings, onToggleMute, questNews, t,
       onBack: () => onChangeDragon(showTitle, dragon.family),
       // Read at the moment of the pet: the creature may have grown or fallen asleep since.
       onPet: () => audio.playEffect(petSound(
@@ -313,6 +313,16 @@ export const createApp = (root, {
   };
   const onPause = () => {
     timerState = pause(timerState, now());
+    persistTimer();
+    cancelScheduled();
+    reminders.release();
+    render();
+  };
+
+  // Starting a round over, after the child said yes. Coins and XP already paid stay paid.
+  const onReset = () => {
+    lastReward = null;
+    timerState = reset(timerState);
     persistTimer();
     cancelScheduled();
     reminders.release();

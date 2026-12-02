@@ -692,4 +692,43 @@ describe('main screen for screen readers', () => {
     const el = renderMainScreen({ ...base, timerState: { mode: 'work', remaining: 900, workSeconds: 900, sessionsBeforeLongBreak: 4, completedWork: 1 } });
     expect(el.querySelector('.session-dots').getAttribute('role')).toBe('img');
   });
+
+  describe('start the round over', () => {
+    const longBreak = {
+      mode: 'longBreak', running: false, remaining: 400, workSeconds: 900,
+      completedWork: 4, sessionsBeforeLongBreak: 4,
+    };
+    const render = (timerState, onReset = vi.fn()) => renderMainScreen({ ...base, timerState, onReset });
+
+    it('offers no reset on a fresh round', () => {
+      const el = render({ mode: 'work', running: false, remaining: 900, workSeconds: 900,
+        completedWork: 0, sessionsBeforeLongBreak: 4 });
+      expect(el.querySelector('[data-action="reset"]')).toBeNull();
+    });
+
+    it('offers it for a round left in the long break, while running too', () => {
+      expect(render(longBreak).querySelector('[data-action="reset"]')).not.toBeNull();
+      expect(render({ ...longBreak, mode: 'work', running: true, completedWork: 2 })
+        .querySelector('[data-action="reset"]')).not.toBeNull();
+    });
+
+    it('asks first, and only Yes starts over', () => {
+      const onReset = vi.fn();
+      const el = render(longBreak, onReset);
+      el.querySelector('[data-action="reset"]').click();
+      const dialog = el.querySelector('[role="dialog"]');
+      expect(dialog.textContent).toContain('Start again from session 1?');
+      expect(onReset).not.toHaveBeenCalled();
+
+      dialog.querySelector('[data-action="cancel-reset"]').click();
+      expect(el.querySelector('[role="dialog"]')).toBeNull();
+      expect(onReset).not.toHaveBeenCalled();
+
+      el.querySelector('[data-action="reset"]').click();
+      el.querySelector('[data-action="confirm-reset"]').click();
+      expect(onReset).toHaveBeenCalledOnce();
+      expect(el.querySelector('[role="dialog"]')).toBeNull();
+    });
+  });
 });
+

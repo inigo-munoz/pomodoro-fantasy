@@ -71,3 +71,24 @@ export const advance = (state) => {
     endsAt: null,
   };
 };
+
+// A round left half done (in a break, a long break or a later session) can be started over.
+// Only the round goes back to the start: what it already earned stays earned, because coins
+// and XP are paid when each block ends, not here.
+export const reset = (state) => ({
+  ...state,
+  mode: 'work',
+  running: false,
+  remaining: state.workSeconds,
+  endsAt: null,
+  completedWork: 0,
+  roundComplete: false,
+});
+
+// Nothing to start over: focus, stopped, full time, at the first session of a cycle. The end of
+// a long break counts too, since the next round starts from there anyway.
+export const isFreshRound = (state) => {
+  const { mode, running, remaining, workSeconds, completedWork = 0, sessionsBeforeLongBreak: cycle } = state;
+  if (mode !== 'work' || running || remaining !== workSeconds) return false;
+  return cycle > 0 ? completedWork % cycle === 0 : completedWork === 0;
+};
