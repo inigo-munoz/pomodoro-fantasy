@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderMainScreen } from './mainScreen.js';
+import { renderMainScreen, FLAP_FRAME_MS } from './mainScreen.js';
 import { assetUrl } from './art.js';
 import { getDragon } from '../data/dragons.js';
 import { resolveTheme } from './theme.js';
@@ -664,7 +664,7 @@ describe('petting the dragon', () => {
       btn.click();
       const seen = [];
       for (let i = 0; i < 6; i += 1) {
-        vi.advanceTimersByTime(120);
+        vi.advanceTimersByTime(FLAP_FRAME_MS);
         seen.push(img.getAttribute('src'));
       }
       expect(seen.slice(0, 4)).toEqual([flap, adult, flap, adult]);
@@ -675,7 +675,7 @@ describe('petting the dragon', () => {
       const btn = pet(render({ level: 4, d: artful }));
       const img = btn.querySelector('img');
       btn.click();
-      vi.advanceTimersByTime(120);
+      vi.advanceTimersByTime(FLAP_FRAME_MS);
       expect(img.getAttribute('src')).toBe(flap);
       end(btn);
       expect(img.getAttribute('src')).toBe(adult);
@@ -697,7 +697,7 @@ describe('petting the dragon', () => {
       const img = btn.querySelector('img');
       const before = img.getAttribute('src');
       btn.click();
-      vi.advanceTimersByTime(120);
+      vi.advanceTimersByTime(FLAP_FRAME_MS);
       expect(img.getAttribute('src')).toBe(before);
     });
   });

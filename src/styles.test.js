@@ -66,6 +66,25 @@ describe('the lair dragon stands clear of the floor slots', () => {
   });
 });
 
+// Movement was too quick for a creature meant to look calm: the idle float and breathe are long
+// and soft, and a pet reaction plays out slowly enough to be seen.
+describe('calm motion', () => {
+  const seconds = (selector, name) => {
+    const m = new RegExp(`${name}\\s+([\\d.]+)s`).exec(rulesFor(selector).join(' '));
+    return Number(m?.[1]);
+  };
+
+  it('floats and breathes slowly when idle, and slower still when resting', () => {
+    expect(seconds('.dragon-art.alive', 'float')).toBeGreaterThanOrEqual(5);
+    expect(seconds('.dragon-art.alive', 'breathe')).toBeGreaterThanOrEqual(4);
+    expect(seconds('.dragon-art.resting.alive', 'float')).toBeGreaterThan(seconds('.dragon-art.alive', 'float'));
+  });
+
+  it.each(['pet-wobble', 'pet-hop', 'pet-roar', 'pet-flap', 'pet-stir'])('lets %s last long enough to read', (name) => {
+    expect(seconds(`.dragon-pet.${name}`, name)).toBeGreaterThanOrEqual(0.9);
+  });
+});
+
 describe('petting the dragon', () => {
   const reactions = ['pet-wobble', 'pet-hop', 'pet-roar', 'pet-flap', 'pet-stir'];
 

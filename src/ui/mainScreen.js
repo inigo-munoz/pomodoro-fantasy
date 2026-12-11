@@ -38,7 +38,8 @@ const stageArt = ({ dragon, timerState }, level, t) => {
 // One reaction per growth stage. A sleeping dragon only stirs, whatever its stage.
 const PET_REACTIONS = { 1: 'pet-wobble', 2: 'pet-hop', 3: 'pet-roar', 4: 'pet-flap' };
 const ALL_REACTIONS = [...Object.values(PET_REACTIONS), 'pet-stir'];
-const FLAP_FRAME_MS = 120;
+// Slower wing beats, to match the slower flap animation (4 swaps inside its 1s).
+export const FLAP_FRAME_MS = 200;
 const FLAP_SWAPS = 4;
 
 // The reaction animates the button, not the art inside it: the <img> already runs its
