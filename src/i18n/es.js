@@ -93,6 +93,9 @@ export const es = {
 
   'levelUp.title': '¡Subes de nivel!',
   'levelUp.sub': '{name} ya es de nivel {level}',
+  'xp.progress': '{current} / {needed} XP',
+  'xp.left': 'faltan {left} para el nivel {next}',
+  'xp.max': 'Nivel máximo',
 
   'toast.title.one': '¡Misión cumplida!',
   'toast.title.other': '¡{count} misiones cumplidas!',

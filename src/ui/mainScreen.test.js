@@ -169,6 +169,22 @@ describe('main screen', () => {
       const el = render('work');
       expect(el.querySelector('.dragon-stage').nextElementSibling).toBe(el.querySelector('.xp-bar'));
     });
+
+    // Frost needs 100 XP for level 2 and 300 for level 3; the base context gives it 150.
+    it('says under the bar how much XP this level has and how much is left', () => {
+      const el = render('work');
+      expect(el.querySelector('.xp-bar').nextElementSibling.textContent).toBe('50 / 200 XP · 150 to level 3');
+      const bar = el.querySelector('.xp-bar');
+      expect(bar.getAttribute('role')).toBe('progressbar');
+      expect(bar.getAttribute('aria-valuenow')).toBe('50');
+      expect(bar.getAttribute('aria-valuemax')).toBe('200');
+    });
+
+    it('says top level instead of numbers once the creature is grown', () => {
+      const el = renderMainScreen({ ...base, xp: 900, timerState: { mode: 'work', remaining: 900, workSeconds: 900 } });
+      expect(el.querySelector('.xp-label').textContent).toBe('Top level');
+      expect(el.querySelector('.xp-fill').style.width).toBe('100%');
+    });
   });
 
   describe('dragon stage art', () => {

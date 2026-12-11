@@ -2070,6 +2070,16 @@ describe('createApp quests', () => {
     expect(saved().questsPaid).toEqual(['dragon-grow']);
   });
 
+  it('fills the shop XP bar with each food bought', () => {
+    seed({ coins: 100, xpByDragon: { frost: 10 } });
+    createApp(root);
+    click('shop');
+    expect(root.querySelector('.shop .xp-label').textContent).toBe('10 / 100 XP · 90 to level 2');
+    root.querySelector('[data-food="apple"]').click();
+    expect(root.querySelector('.shop .xp-label').textContent).toBe('30 / 100 XP · 70 to level 2');
+    expect(root.querySelector('.shop .xp-fill').style.width).toBe('30%');
+  });
+
   it('never pays the same quest twice however many times the state changes', () => {
     seed({ coins: 100, xpByDragon: { frost: 90 } });
     createApp(root);

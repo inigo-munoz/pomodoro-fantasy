@@ -1,9 +1,10 @@
 import { english } from '../i18n/i18n.js';
-import { currentLevel, levelProgress } from '../core/dragon.js';
+import { currentLevel } from '../core/dragon.js';
 import { art, assetUrl } from './art.js';
 import { coinCounter } from './coinCounter.js';
 import { themedIcon, localizeIcons } from './themedIcon.js';
 import { backButton } from './backButton.js';
+import { xpBar } from './xpBar.js';
 import { isBreak, isFreshRound } from '../core/timer.js';
 
 const fmt = (seconds) => {
@@ -162,7 +163,6 @@ export const renderMainScreen = (ctx) => {
   const reward = ctx.lastReward > 0 ? ctx.lastReward : 0;
   const xp = ctx.xp ?? 0;
   const level = currentLevel(dragon, xp);
-  const progress = levelProgress(dragon, xp);
   const cycle = cycleProgress(timerState);
   // The button is always rendered and always calls onLair; whether it opens the room or
   // the offer is routed in app.js. Locked is only presentation, so no second callback.
@@ -188,7 +188,7 @@ export const renderMainScreen = (ctx) => {
     roundBanner(timerState, t) +
     (reward ? `<p class="session-reward">+${reward} <span class="coin-icon"></span></p>` : '') +
     `<div class="dragon-stage${isBreak(timerState.mode) ? ' resting' : ''}"></div>` +
-    `<div class="xp-bar"><div class="xp-fill"></div></div>` +
+    `<div class="xp-slot"></div>` +
     `<div class="controls"></div>` +
     `<footer class="nav-bar">` +
       `<button class="icon-btn" data-action="shop" aria-label="${t('main.shop')}"></button>` +
@@ -205,9 +205,7 @@ export const renderMainScreen = (ctx) => {
 
   section.querySelector('.dragon-stage').appendChild(petButton(ctx, level, stageArt(ctx, level, t), t));
 
-  // Set through the DOM, not as a style attribute in the markup: the content security policy
-  // allows no inline styles.
-  section.querySelector('.xp-fill').style.width = `${Math.round(progress.ratio * 100)}%`;
+  section.querySelector('.xp-slot').replaceWith(...xpBar(dragon, xp, t));
   section.querySelector('.coin-slot').replaceWith(coinCounter(state.coins, theme));
   // Back leads to the chooser the child came through; the timer keeps its state meanwhile.
   if (ctx.onBack) section.querySelector('.top-bar').prepend(backButton(ctx.onBack, t));

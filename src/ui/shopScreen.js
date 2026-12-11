@@ -5,9 +5,10 @@ import { backButton } from './backButton.js';
 import { coinCounter } from './coinCounter.js';
 import { art } from './art.js';
 import { screenTitle } from './screenTitle.js';
+import { xpBar } from './xpBar.js';
 import { themedIcon, localizeIcons } from './themedIcon.js';
 
-export const renderShopScreen = ({ state, foods, theme, themeId, onBuy, onBack, t = english }) => {
+export const renderShopScreen = ({ state, foods, theme, themeId, dragon, xp, onBuy, onBack, t = english }) => {
   const section = document.createElement('section');
   section.className = 'screen shop';
 
@@ -17,6 +18,13 @@ export const renderShopScreen = ({ state, foods, theme, themeId, onBuy, onBack, 
   bar.append(backButton(onBack, t), coinCounter(state.coins, theme));
   section.appendChild(bar);
   section.appendChild(screenTitle(t('shop.title')));
+  // The creature's bar, so each purchase can be seen filling it (the shop re-renders after one).
+  if (dragon) {
+    const meter = document.createElement('div');
+    meter.className = 'shop-xp';
+    meter.append(...xpBar(dragon, xp, t));
+    section.appendChild(meter);
+  }
 
   const grid = document.createElement('div');
   grid.className = 'food-grid';
