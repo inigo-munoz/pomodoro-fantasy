@@ -50,9 +50,17 @@ export const config = {
       '/art/music/nature-rain.mp3',
       '/art/music/nature-ocean.mp3',
     ],
+    // Steady sounds to block out the room: brown and pink noise (generated, no author), heavy
+    // rain and a gentle storm. Noise sits at -24 LUFS, the rains at -22 like Nature.
+    noise: [
+      '/art/music/noise-brown.mp3',
+      '/art/music/noise-heavy-rain.mp3',
+      '/art/music/noise-pink.mp3',
+      '/art/music/noise-gentle-storm.mp3',
+    ],
   },
   // The order the settings screen offers them in; the first is the default.
-  musicStyles: ['cozy', 'lofi', 'enchanted', 'nature'],
+  musicStyles: ['cozy', 'lofi', 'enchanted', 'nature', 'noise'],
   // The languages offered in Settings; a saved language outside this list is not kept.
   languages: ['en', 'es'],
   // Recorded effects. A name here replaces the synthesized tone of the same name in

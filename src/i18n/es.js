@@ -128,6 +128,7 @@ export const es = {
   'settings.music.lofi': 'Lofi',
   'settings.music.enchanted': 'Encantada',
   'settings.music.nature': 'Naturaleza',
+  'settings.music.noise': 'Ruido',
   'settings.saved': 'Guardado',
   'settings.reset': 'Volver a los valores iniciales',
   'settings.save': 'Guardar',
@@ -342,6 +343,7 @@ export const es = {
   // names and addresses stay exactly as their makers wrote them.
   'credits.section.music': 'Música',
   'credits.section.nature': 'Sonidos de la naturaleza',
+  'credits.section.noise': 'Ruido y lluvia',
   'credits.section.effects': 'Efectos de sonido',
   'credits.section.font': 'Tipo de letra',
   'credits.changes.towball': 'Main Theme, Noon, 6pm y 9pm, convertidas a 96 kbps y sin la imagen de portada.',

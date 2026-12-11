@@ -148,6 +148,7 @@ export const en = {
   'settings.music.lofi': 'Lofi',
   'settings.music.enchanted': 'Enchanted',
   'settings.music.nature': 'Nature',
+  'settings.music.noise': 'Noise',
   'settings.saved': 'Saved',
   'settings.reset': 'Reset to default',
   'settings.save': 'Save',

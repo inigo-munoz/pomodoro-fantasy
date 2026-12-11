@@ -51,6 +51,21 @@ export const credits = [
     ],
   },
   {
+    id: 'noise',
+    section: 'Noise and rain',
+    items: [
+      {
+        title: 'Brown noise, pink noise',
+        author: 'ffmpeg (anoisesrc)',
+        licence: 'Public domain (generated)',
+        source: 'ffmpeg.org',
+        files: ['/art/music/noise-brown.mp3', '/art/music/noise-pink.mp3'],
+      },
+      pixabay('Heavy Rain White Noise', 'RecordedReality', 'pixabay.com', ['/art/music/noise-heavy-rain.mp3']),
+      pixabay('Gentle Australian Thunderstorm 05', 'Fronbondi_Skegs', 'pixabay.com', ['/art/music/noise-gentle-storm.mp3']),
+    ],
+  },
+  {
     id: 'effects',
     section: 'Sound effects',
     items: [

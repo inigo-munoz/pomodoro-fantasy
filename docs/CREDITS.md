@@ -2,7 +2,7 @@
 
 ## Music
 
-The settings screen offers four soundtracks: **Cozy** (the default), **Lofi**, **Enchanted** and **Nature**. Both ship
+The settings screen offers five soundtracks: **Cozy** (the default), **Lofi**, **Enchanted**, **Nature** and **Noise**. Both ship
 in `public/art/music/` and are fetched only when played.
 
 ### Cozy
@@ -96,6 +96,23 @@ labelled AI generated. Originals in `art-src/audio/music-nature/`.
 (quieter than the music sets on purpose: an ambience sits under the work) behind a −1.5 dBFS
 limiter, and transcoded to 96 kbps stereo. The rain needed +23.5 dB, which also lifts its noise
 floor; listen to it before shipping.
+
+### Noise
+
+Steady sounds to mask the room, added 2026-12-11. Brown and pink noise are generated, so they
+have no author or licence; the two rains are from Pixabay (sound effects section). Originals of
+the rains in `art-src/audio/music-noise/`.
+
+| File | Title | Author | Source | Original LUFS |
+|------|-------|--------|--------|---------------|
+| `noise-brown.mp3` | Brown noise | generated | `ffmpeg -f lavfi -i anoisesrc=color=brown:duration=300:seed=7` | — |
+| `noise-pink.mp3` | Pink noise | generated | `ffmpeg -f lavfi -i anoisesrc=color=pink:duration=300:seed=7` | — |
+| `noise-heavy-rain.mp3` | Heavy Rain White Noise | RecordedReality | https://pixabay.com/sound-effects/film-special-effects-heavy-rain-white-noise-159772/ | −39.2 |
+| `noise-gentle-storm.mp3` | FIELD - Gentle Australian Thunderstorm 05 - Field Recording | Fronbondi_Skegs | https://pixabay.com/sound-effects/nature-field-gentle-australian-thunderstorm-05-field-recording-443016/ | −25.9 |
+
+**Changes:** the noises are 5 minutes, mono 64 kbps, faded in and out over 3 s and levelled to
+−24 LUFS (noise tires the ear sooner than rain). The rains were levelled with `loudnorm` to
+−22 LUFS (true peak −2 dBTP), faded in over 2 s and out over 3 s, and transcoded to 96 kbps.
 
 ## Sound effects
 

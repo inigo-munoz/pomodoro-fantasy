@@ -59,10 +59,10 @@ describe('settings screen', () => {
   describe('music style', () => {
     const withStyle = (musicStyle, handlers) => render({ musicStyle }, handlers);
 
-    it('renders one button per style: Cozy, Lofi, Enchanted and Nature', () => {
+    it('renders one button per style: Cozy, Lofi, Enchanted, Nature and Noise', () => {
       const el = withStyle('cozy');
       const labels = [...el.querySelectorAll('[data-music-preset]')].map((b) => b.textContent);
-      expect(labels).toEqual(['Cozy', 'Lofi', 'Enchanted', 'Nature']);
+      expect(labels).toEqual(['Cozy', 'Lofi', 'Enchanted', 'Nature', 'Noise']);
     });
 
     it('marks only the current style active, with the shared preset classes', () => {

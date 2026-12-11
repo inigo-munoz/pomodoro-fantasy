@@ -276,7 +276,7 @@ describe('catalogue text speaks Spanish when Spanish is chosen', () => {
     // Licence names stay ("SIL Open Font License"), so only our own words are looked at.
     for (const ours of el.querySelectorAll('h2, .credit-changes')) expect(found(ours)).toEqual([]);
     expect([...el.querySelectorAll('h2')].map((h) => h.textContent))
-      .toEqual(['Música', 'Sonidos de la naturaleza', 'Efectos de sonido', 'Tipo de letra']);
+      .toEqual(['Música', 'Sonidos de la naturaleza', 'Ruido y lluvia', 'Efectos de sonido', 'Tipo de letra']);
     expect(el.querySelector('.credit-author').textContent).toBe('de Towball');
     // titles, authors and licences stay as they are
     expect(el.textContent).toContain("Towball's Crossing Deluxe");
