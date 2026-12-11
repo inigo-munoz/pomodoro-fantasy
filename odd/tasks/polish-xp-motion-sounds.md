@@ -31,3 +31,4 @@ Route evidence: each unit is under ~100 changed lines or shares app.js/styles.cs
 - **L6** T3: idle float 6s/breathe 4.5s, resting 10s/7s, reactions 1-1.4s with sine easing and smaller swings; flap frames 200ms (FLAP_FRAME_MS exported for tests). Reduced motion untouched.
 - **L7** T5: style `noise` (Ruido): noise-brown, noise-pink (ffmpeg anoisesrc, 5 min, -24 LUFS), noise-heavy-rain (RecordedReality, Pixabay), noise-gentle-storm (Fronbondi_Skegs, Pixabay), rains at -22 LUFS. Credits section "Ruido y lluvia", docs/CREDITS.md. Not precached (sw.js has no noise-). Originals in art-src/audio/music-noise (git-ignored).
 - **L8** Verification: `npx vitest run` 62 files / 1139 tests pass; `vite build` passes; browser check of main bar, shop bar update after buying (50→70 XP), lair order, Settings shows "Ruido". The sounds were not listened to by a human yet.
+- **L9** (2026-12-11, user): "estan genial los sonidos". The four Noise tracks are approved by ear.
