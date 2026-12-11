@@ -102,4 +102,18 @@ describe('shop screen hint', () => {
       expect(ids.has(foodId), key).toBe(true);
     }
   });
+
+  // The bar under the title shows how close the creature is to its next level, so a child
+  // can see a purchase fill it. Frost: level 2 at 100 XP, level 3 at 300.
+  it('shows the creature XP bar with its numbers when a creature is given', () => {
+    const dragon = { name: 'Frost', levels: [{ level: 1, xpNeeded: 0 }, { level: 2, xpNeeded: 100 }, { level: 3, xpNeeded: 300 }] };
+    const el = renderShopScreen({ state: { coins: 10 }, foods, dragon, xp: 280, onBuy: () => {}, onBack: () => {} });
+    expect(el.querySelector('.xp-fill').style.width).toBe('90%');
+    expect(el.querySelector('.xp-label').textContent).toBe('180 / 200 XP · 20 to level 3');
+  });
+
+  it('shows no bar without a creature', () => {
+    const el = renderShopScreen({ state: { coins: 10 }, foods, onBuy: () => {}, onBack: () => {} });
+    expect(el.querySelector('.xp-bar')).toBeNull();
+  });
 });

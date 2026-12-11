@@ -157,7 +157,7 @@ describe('music style setting', () => {
 
 describe('music playlists in config', () => {
   it('has a playlist for every offered style', () => {
-    expect(config.musicStyles).toEqual(['cozy', 'lofi', 'enchanted', 'nature']);
+    expect(config.musicStyles).toEqual(['cozy', 'lofi', 'enchanted', 'nature', 'noise']);
     for (const style of config.musicStyles) {
       expect(config.music[style].length).toBeGreaterThan(0);
     }

@@ -351,6 +351,7 @@ export const createApp = (root, {
     const dragon = getDragon(state.dragonId);
     screens.set('shop', renderShopScreen({
       state, foods, theme: currentTheme(), themeId: dragon.themeId, t,
+      dragon, xp: dragonXp(state),
       onBuy: (food) => {
         const oldXp = dragonXp(state);
         commit(countFoodBought(buyFood(state, food), weeklyPool, now()));

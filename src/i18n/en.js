@@ -113,6 +113,9 @@ export const en = {
 
   'levelUp.title': 'Level up!',
   'levelUp.sub': '{name} is now level {level}',
+  'xp.progress': '{current} / {needed} XP',
+  'xp.left': '{left} to level {next}',
+  'xp.max': 'Top level',
 
   'toast.title.one': 'Quest done!',
   'toast.title.other': '{count} quests done!',
@@ -145,6 +148,7 @@ export const en = {
   'settings.music.lofi': 'Lofi',
   'settings.music.enchanted': 'Enchanted',
   'settings.music.nature': 'Nature',
+  'settings.music.noise': 'Noise',
   'settings.saved': 'Saved',
   'settings.reset': 'Reset to default',
   'settings.save': 'Save',
