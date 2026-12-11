@@ -57,6 +57,13 @@ describe('the lair dragon stands clear of the floor slots', () => {
     const dragon = rule('.lair-room > .dragon-art');
     expect(pct(dragon, 'left') * 2 + pct(dragon, 'width')).toBe(100);
   });
+
+  // The slots come after the creature in the room, so without a stacking order they paint over
+  // it wherever they overlap (the wall piece reaches into its box).
+  it('paints the creature above every furniture slot', () => {
+    const z = (r) => Number(/z-index:\s*(\d+)/.exec(r)?.[1]);
+    expect(z(rule('.lair-room > .dragon-art'))).toBeGreaterThan(z(rule('.lair-slot {')));
+  });
 });
 
 describe('petting the dragon', () => {
