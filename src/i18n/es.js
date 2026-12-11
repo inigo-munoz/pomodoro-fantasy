@@ -90,6 +90,9 @@ export const es = {
   'lair.buy': 'Comprar {name} por {price} monedas',
   'lair.locked': '{name} cuesta {price} monedas, aún no tienes suficientes',
   'lair.inRoom': 'En la habitación',
+  'lair.previewBuy': 'Comprar',
+  'lair.previewClose': 'Cerrar',
+  'lair.previewShort': 'Te faltan {count} monedas',
 
   'levelUp.title': '¡Subes de nivel!',
   'levelUp.sub': '{name} ya es de nivel {level}',
