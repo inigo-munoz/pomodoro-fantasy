@@ -1,7 +1,7 @@
 # Publishing the Android app on Google Play
 
 Everything the store needs, and the order to do it in. App id: `io.github.inigomunoz.pomodorofantasy`
-(it can never change once uploaded). Version: `versionName 1.0.1`, `versionCode 2` in
+(it can never change once uploaded). Version: `versionName 1.0.3`, `versionCode 4` in
 `android/app/build.gradle`; every new upload needs a higher `versionCode`.
 
 ## 1. The upload key (once, by the developer)
