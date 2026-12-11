@@ -14,10 +14,10 @@ Branch `feat/polish-xp-motion-sounds` (worktree "../Pomodoro Dragon polish", fro
 
 | ID | Specs | Route | Status | Commit |
 |---|---|---|---|---|
-| T1 | S1, S2 | inline | pending | |
-| T3 | S3 | inline | pending | |
-| T4 | S4 | inline | pending | |
-| T5 | S5 | inline | pending | |
+| T1 | S1, S2 | inline | done | b5b8ee3, 8d0c48b |
+| T3 | S3 | inline | done | f4ab9ca |
+| T4 | S4 | inline | done | 376b202 |
+| T5 | S5 | inline | done | 09ddffb |
 
 Route evidence: each unit is under ~100 changed lines or shares app.js/styles.css; no writer trigger, so inline.
 
@@ -26,3 +26,8 @@ Route evidence: each unit is under ~100 changed lines or shares app.js/styles.cs
 - **L1** (2026-12-11, user): "Necesito que en la barra de nivel se indique el valor de experiencia para saber que le falta, luego en la pantalla de comida que aparezca tambien la barra de experiencia para saber cuando sube cuando se compra la comida. Tambien quiero que la animación de movimiento sean más fluidas y no tan rapidas. Tambien quiero que mires en las habitaciones que el animal este siempre por encima de los componentes, eso hay que revisarlo. Y tambien incluir sonidos del tipo marron, que son lluvia y similares."
 - **L2** Map: `levelProgress` (core/dragon.js:10) already gives current/needed/isMax; bar markup inline in mainScreen.js:191; shop gets no dragon/xp (shopScreen.js:10) and re-renders after each buy (app.js onShop); creature animations styles.css ~302-378; lair appends creature before the slots with no z-index, so slots paint over it (lairScreen.js:41-65); audio has one track at a time, styles in config.js musicStyles, nature tracks exist.
 - **L3** (2026-12-11, user choice): «Estilo nuevo "Ruido"».
+- **L4** T1: new `src/ui/xpBar.js` shared by main screen and shop; label "50 / 200 XP · faltan 150 para el nivel 3" or "Nivel máximo"; bar has role=progressbar. Two i18n keys so "XP" is identical in both languages (spanish.test). RED 4 tests, GREEN.
+- **L5** T4: z-index 2 on the creature, 1 on slots; styles.test pins it. Checked in the browser: Frost's horns paint over the wall banner.
+- **L6** T3: idle float 6s/breathe 4.5s, resting 10s/7s, reactions 1-1.4s with sine easing and smaller swings; flap frames 200ms (FLAP_FRAME_MS exported for tests). Reduced motion untouched.
+- **L7** T5: style `noise` (Ruido): noise-brown, noise-pink (ffmpeg anoisesrc, 5 min, -24 LUFS), noise-heavy-rain (RecordedReality, Pixabay), noise-gentle-storm (Fronbondi_Skegs, Pixabay), rains at -22 LUFS. Credits section "Ruido y lluvia", docs/CREDITS.md. Not precached (sw.js has no noise-). Originals in art-src/audio/music-noise (git-ignored).
+- **L8** Verification: `npx vitest run` 62 files / 1139 tests pass; `vite build` passes; browser check of main bar, shop bar update after buying (50→70 XP), lair order, Settings shows "Ruido". The sounds were not listened to by a human yet.
