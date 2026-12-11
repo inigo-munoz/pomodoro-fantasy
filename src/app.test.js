@@ -547,6 +547,8 @@ describe('createApp lair', () => {
   const saved = () => JSON.parse(window.localStorage.getItem(config.storageKey));
   const slot = (name) => root.querySelector(`[data-slot="${name}"]`);
   const shelf = (id) => root.querySelector(`[data-shelf-item="${id}"]`);
+  // A piece not yet owned opens a preview first; Buy in it is what spends the coins.
+  const buy = (id) => { shelf(id).click(); root.querySelector('[data-action="confirm-buy"]').click(); };
   const openLair = () => click('lair');
 
   it('opens the lair for the active dragon from the nav bar and returns with state unchanged', () => {
@@ -589,7 +591,7 @@ describe('createApp lair', () => {
     expect(coins()).toBe(100);
     expect(slot('floorLeft').classList.contains('is-empty')).toBe(true);
 
-    shelf('bed').click();
+    buy('bed');
 
     expect(root.querySelector('.screen.lair')).not.toBeNull();
     expect(coins()).toBe(60); // the counter on the lair screen itself updated
@@ -623,8 +625,10 @@ describe('createApp lair', () => {
     createApp(root);
     openLair();
     expect(shelf('bed').dataset.state).toBe('locked');
-    expect(shelf('bed').disabled).toBe(true);
     shelf('bed').click();
+    const confirm = root.querySelector('[data-action="confirm-buy"]');
+    expect(confirm.disabled).toBe(true);
+    confirm.click();
 
     expect(coins()).toBe(39);
     expect(slot('floorLeft').classList.contains('is-empty')).toBe(true);
@@ -637,8 +641,8 @@ describe('createApp lair', () => {
     seedSave();
     const first = createApp(root);
     openLair();
-    shelf('banner').click();
-    shelf('painting').click();
+    buy('banner');
+    buy('painting');
     shelf('banner').click(); // free swap back
     first.destroy();
 
@@ -660,7 +664,7 @@ describe('createApp lair', () => {
     seedSave({ lairs: { blaze } });
     createApp(root);
     openLair();
-    shelf('bed').click();
+    buy('bed');
 
     expect(JSON.stringify(saved().lairs.blaze)).toBe(JSON.stringify(blaze));
   });
@@ -2038,6 +2042,7 @@ describe('createApp quests', () => {
     createApp(root);
     click('lair');
     root.querySelector('[data-shelf-item="bed"]').click();
+    root.querySelector('[data-action="confirm-buy"]').click();
     expect(saved().coins).toBe(100 - 40 + 10);
     expect(saved().questsPaid).toEqual(['lair-open', 'decor-1']);
   });
@@ -2054,6 +2059,7 @@ describe('createApp quests', () => {
     click('lair');
     expect(saved().questsPaid).toEqual(['lair-open', 'decor-1']);
     root.querySelector('[data-shelf-item="imp"]').click();
+    root.querySelector('[data-action="confirm-buy"]').click();
     // The imp fills Frost's room, which is also a dragon's full room and a first pet.
     expect(saved().questsPaid).toEqual(['lair-open', 'decor-1', 'room-full', 'room-dragons', 'pets-1']);
     expect(saved().coins).toBe(500 - 80 + 40 + 20 + 10);
@@ -2218,6 +2224,7 @@ describe('createApp weekly quests', () => {
     open();
     click('lair');
     root.querySelector('[data-shelf-item="bed"]').click();
+    root.querySelector('[data-action="confirm-buy"]').click();
     expect(saved().weekly.items).toBe(1);
     expect(saved().coins).toBe(100 - 40 + 19);
     expect(saved().lairs.frost.owned).toEqual(['bed']);

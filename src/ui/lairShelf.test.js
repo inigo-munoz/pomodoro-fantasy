@@ -56,7 +56,7 @@ describe('lair shelf', () => {
     expect(onBuy).not.toHaveBeenCalled();
   });
 
-  it('marks an affordable unowned item with its price: tapping buys it', () => {
+  it('marks an affordable unowned item with its price: tapping shows it bigger first, Buy buys it', () => {
     const { el, onBuy, onPlace } = build({ state: stateWith(70) });
     const c = cell(el, 'trophy');
     expect(c.dataset.state).toBe('affordable');
@@ -65,18 +65,37 @@ describe('lair shelf', () => {
     expect(c.getAttribute('aria-label')).toMatch(/buy.*70/i);
     expect(c.disabled).toBe(false);
     c.click();
+    expect(onBuy).not.toHaveBeenCalled();
+    const dialog = el.querySelector('[role="dialog"]');
+    expect(dialog.querySelector('.preview-art')).not.toBeNull();
+    expect(dialog.textContent).toContain('Trophy');
+    expect(dialog.querySelector('.food-price').textContent).toContain('70');
+    dialog.querySelector('[data-action="confirm-buy"]').click();
     expect(onBuy.mock.calls).toEqual([[furniture.find((i) => i.id === 'trophy')]]);
     expect(onPlace).not.toHaveBeenCalled();
+    expect(el.querySelector('[role="dialog"]')).toBeNull();
   });
 
-  it('marks an unaffordable item as locked: price shown, disabled, fires nothing', () => {
-    const { el, onBuy, onPlace } = build({ state: stateWith(69) });
+  it('closes the preview without buying', () => {
+    const { el, onBuy } = build({ state: stateWith(70) });
+    cell(el, 'trophy').click();
+    el.querySelector('[data-action="close-preview"]').click();
+    expect(el.querySelector('[role="dialog"]')).toBeNull();
+    expect(onBuy).not.toHaveBeenCalled();
+  });
+
+  it('marks an unaffordable item as locked: it can be looked at, but Buy is off and says what is missing', () => {
+    const { el, onBuy, onPlace } = build({ state: stateWith(60) });
     const c = cell(el, 'trophy');
     expect(c.dataset.state).toBe('locked');
-    expect(c.disabled).toBe(true);
     expect(c.classList.contains('dimmed')).toBe(true);
     expect(c.querySelector('.food-price').textContent).toContain('70');
     c.click();
+    const dialog = el.querySelector('[role="dialog"]');
+    const buy = dialog.querySelector('[data-action="confirm-buy"]');
+    expect(buy.disabled).toBe(true);
+    expect(dialog.textContent).toContain('You need 10 more coins');
+    buy.click();
     expect(onBuy).not.toHaveBeenCalled();
     expect(onPlace).not.toHaveBeenCalled();
   });

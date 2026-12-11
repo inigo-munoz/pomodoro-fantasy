@@ -116,6 +116,7 @@ describe('lair screen', () => {
     }));
     expect(el.querySelector('[data-shelf-item="banner"]').dataset.state).toBe('placed');
     el.querySelector('[data-shelf-item="cushion"]').click(); // 30 coins, price 30
+    el.querySelector('[data-action="confirm-buy"]').click(); // the preview's Buy
     expect(onBuy).toHaveBeenCalledOnce();
   });
 

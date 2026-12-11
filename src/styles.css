@@ -225,6 +225,13 @@ body {
 .confirm-overlay { padding: 16px; z-index: 10; }
 .confirm-overlay .unlock-card { width: 100%; max-width: 360px; }
 .confirm-overlay .big-btn { width: 100%; }
+/* The lair piece shown bigger before buying: about twice its shelf size, with the same dark
+   edge the room gives it so it reads on the card. */
+.shelf-preview .preview-art { width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+.shelf-preview .preview-art .art-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6)); }
+.shelf-preview .food-price { font-size: 1.4rem; }
+.preview-short { margin: 0; color: var(--fg); opacity: 0.85; }
+.big-btn:disabled { opacity: 0.45; cursor: default; }
 /* The card it sits on is already var(--card), so a var(--card) button is painted the exact
    colour of its own background and stops reading as tappable. It keeps the quieter fill and
    earns its edge from an inset ring, which every theme redefines along with --back-btn. */
