@@ -157,8 +157,10 @@ export const es = {
   'backup.notBackup': 'Ese archivo no es una copia de Pomodoro Fantasy.',
   'backup.save': 'Guardar una copia',
   'backup.ready': 'Copia lista.',
+  'backup.saved': 'Copia guardada en Descargas: {name}',
   'backup.failed': 'No se ha podido guardar la copia. Inténtalo otra vez.',
   'backup.restore': 'Recuperar una copia',
+  'backup.find': 'Las copias están en Descargas. Si no las ves, toca ☰ y luego Descargas.',
 
   'recovery.title': '¡Vaya!',
   'recovery.lead': 'No hemos podido abrir tu partida. Puedes recuperar una copia o empezar una partida nueva. Tu partida de antes se queda guardada pase lo que pase.',

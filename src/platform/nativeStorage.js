@@ -33,7 +33,7 @@ const renderUnavailable = (root) => {
 // The Android app's start-up: read the save from native storage first, then boot as the web does,
 // with the same backend for the game and for the recovery screen.
 export const bootWithNativeStorage = async (root, {
-  createApp, loadBackend = createNativeBackend, remindersFactory, reload,
+  createApp, loadBackend = createNativeBackend, remindersFactory, saveFile, reload,
 }) => {
   let backend;
   try {
@@ -44,7 +44,7 @@ export const bootWithNativeStorage = async (root, {
     return null;
   }
   return boot(root, {
-    createApp: (target) => createApp(target, { backend, remindersFactory }),
+    createApp: (target) => createApp(target, { backend, remindersFactory, saveFile }),
     backend,
     ...(reload ? { reload } : {}),
   });
