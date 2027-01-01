@@ -86,12 +86,23 @@ export const renderBackupPanel = ({ onBackup, onRestore, t = english }) => {
       let outcome;
       try { outcome = onBackup(); } catch (err) { outcome = Promise.reject(err); }
       Promise.resolve(outcome).then(
-        (outcome) => { if (outcome === 'shared' || outcome === 'downloaded') note.textContent = t('backup.ready'); },
+        (outcome) => {
+          if (outcome?.savedAs) note.textContent = t('backup.saved', { name: outcome.savedAs });
+          else if (outcome?.sharedOnly) note.textContent = t('backup.sharedOnly');
+          else if (outcome === 'shared' || outcome === 'downloaded') note.textContent = t('backup.ready');
+        },
         () => { note.textContent = t('backup.failed'); },
       );
     }),
     button('big-btn secondary', 'restore-backup', t('backup.restore'), () => input.click()),
     input, note,
   );
+  // Android's file picker opens on an empty "Recent" list, so say how to reach Downloads.
+  if (/Android/.test(navigator.userAgent)) {
+    const find = document.createElement('p');
+    find.className = 'backup-find';
+    find.textContent = t('backup.find');
+    note.after(find);
+  }
   return panel;
 };

@@ -46,6 +46,14 @@ describe('booting the Android app', () => {
     expect(createApp).toHaveBeenCalledWith(root, { backend, remindersFactory });
   });
 
+  it('hands the app the native way to save a file', async () => {
+    const createApp = vi.fn();
+    const saveFile = vi.fn();
+    const backend = { read: vi.fn(() => null), write: vi.fn(), remove: vi.fn() };
+    await bootWithNativeStorage(root, { createApp, loadBackend: async () => backend, saveFile });
+    expect(createApp.mock.calls[0][1].saveFile).toBe(saveFile);
+  });
+
   it('recovers on the native backend when the app cannot start', async () => {
     const backend = { read: vi.fn(() => '{broken'), write: vi.fn(), remove: vi.fn() };
     vi.spyOn(console, 'error').mockImplementation(() => {});

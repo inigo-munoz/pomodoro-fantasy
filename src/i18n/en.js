@@ -177,8 +177,11 @@ export const en = {
   'backup.notBackup': 'That file is not a Pomodoro Fantasy backup.',
   'backup.save': 'Save a backup',
   'backup.ready': 'Backup ready.',
+  'backup.saved': 'Backup saved in Downloads: {name}',
+  'backup.sharedOnly': 'It could not be saved in Downloads. Check that it reached the app you chose.',
   'backup.failed': 'The backup could not be saved. Try again.',
   'backup.restore': 'Restore a backup',
+  'backup.find': 'To look for a backup in Downloads, tap ☰, then Downloads.',
 
   'recovery.title': 'Oops',
   'recovery.lead': 'We could not open your game. You can restore a backup, or start a new game. Your old game is kept safe either way.',
