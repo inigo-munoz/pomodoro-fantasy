@@ -11,21 +11,20 @@ const withTime = (name, now) => {
   return name.replace(/(\.[^.]*)?$/, (ext) => `-${time}${ext}`);
 };
 
-// The share plugin rejects with this text when the sheet is closed without choosing an app.
-const wasCancelled = (err) => /cancel/i.test(err?.message ?? '');
-
 export const createNativeSaveFile = (filesystem, share, { now = () => Date.now() } = {}) => {
   // Read back before anything is promised: a backup that is not there is worse than an error.
   const write = async (path, directory, data) => {
     const { uri } = await filesystem.writeFile({ path, data, directory, encoding: 'utf8', recursive: true });
     const back = await filesystem.readFile({ path, directory, encoding: 'utf8' });
-    if (back.data !== data) throw new Error('The saved file does not match the backup');
-    return uri;
+    if (back.data === data) return uri;
+    try { await filesystem.deleteFile({ path, directory }); } catch { /* it could not be removed */ }
+    throw new Error('The saved file does not match the backup');
   };
 
   // Resolves to { savedAs } once the file is in Downloads, whatever happens to the share sheet.
-  // Where Downloads cannot be written (Android 10 and older), a temporary copy is shared instead
-  // and the outcome is the share's own: 'shared' or 'cancelled'. Rejects when nothing was kept.
+  // Where Downloads cannot be written (Android 10 and older), a temporary copy is shared instead:
+  // { sharedOnly }, which is no promise, since nobody can tell whether the other app kept it.
+  // Rejects when nothing was kept, and a closed share sheet is then nothing kept.
   return async (name, text) => {
     const path = withTime(name, now());
     let uri;
@@ -39,13 +38,8 @@ export const createNativeSaveFile = (filesystem, share, { now = () => Date.now()
       return { savedAs: path };
     }
     const copy = await write(path, 'CACHE', text);
-    try {
-      await share.share({ title: path, files: [copy] });
-      return 'shared';
-    } catch (err) {
-      if (wasCancelled(err)) return 'cancelled';
-      throw err;
-    }
+    await share.share({ title: path, files: [copy] });
+    return { sharedOnly: true };
   };
 };
 

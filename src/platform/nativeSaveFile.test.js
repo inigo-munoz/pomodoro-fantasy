@@ -11,6 +11,7 @@ const device = ({ broken = [], truncate = false, share = async () => ({}) } = {}
       disk[`${directory}/${path}`] = truncate ? data.slice(0, 3) : data;
       return { uri: `file:///${directory}/${path}` };
     },
+    async deleteFile({ path, directory }) { delete disk[`${directory}/${path}`]; },
     async readFile({ path, directory }) { return { data: disk[`${directory}/${path}`] }; },
   };
   const sheet = { share: async (options) => { shared.push(options); return share(); } };
@@ -40,13 +41,13 @@ describe('saving a file in the Android app', () => {
 
   it('shares a temporary copy where Downloads cannot be written', async () => {
     const { saveFile, shared } = device({ broken: ['EXTERNAL_STORAGE'] });
-    expect(await saveFile('b.json', '{}')).toBe('shared');
+    expect(await saveFile('b.json', '{}')).toEqual({ sharedOnly: true });
     expect(shared[0].files).toEqual(['file:///CACHE/b-090507.json']);
   });
 
-  it('does not claim a backup when that temporary copy was not shared', async () => {
+  it('fails when that temporary copy was not shared, since nothing was kept', async () => {
     const { saveFile } = device({ broken: ['EXTERNAL_STORAGE'], share: cancelled });
-    expect(await saveFile('b.json', '{}')).toBe('cancelled');
+    await expect(saveFile('b.json', '{}')).rejects.toThrow('Share canceled');
   });
 
   it('fails when sharing the temporary copy fails', async () => {
@@ -58,7 +59,9 @@ describe('saving a file in the Android app', () => {
     await expect(device({ broken: ['EXTERNAL_STORAGE', 'CACHE'] }).saveFile('b.json', '{}')).rejects.toThrow();
   });
 
-  it('fails when what was written is not the whole backup', async () => {
-    await expect(device({ truncate: true }).saveFile('b.json', '{"a":1}')).rejects.toThrow();
+  it('fails, leaving no broken file, when what was written is not the whole backup', async () => {
+    const { saveFile, disk } = device({ truncate: true });
+    await expect(saveFile('b.json', '{"a":1}')).rejects.toThrow();
+    expect(disk).toEqual({});
   });
 });

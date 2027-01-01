@@ -79,6 +79,14 @@ describe('backup panel: after saving', () => {
     expect(el.querySelector('.backup-note').textContent).toBe('Backup saved in Downloads: b-090507.json');
   });
 
+  it('does not call it a backup when it was only handed to another app', async () => {
+    const el = renderBackupPanel({ onBackup: async () => ({ sharedOnly: true }), onRestore: vi.fn() });
+    el.querySelector('[data-action="save-backup"]').click();
+    await flush();
+    expect(el.querySelector('.backup-note').textContent)
+      .toBe('It could not be saved in Downloads. Check that it reached the app you chose.');
+  });
+
   it('says nothing when the child closes the share sheet', async () => {
     const el = renderBackupPanel({ onBackup: () => Promise.resolve('cancelled'), onRestore: vi.fn() });
     el.querySelector('[data-action="save-backup"]').click();
@@ -105,7 +113,14 @@ describe('backup panel: finding the file', () => {
 
   it('tells an Android player how to reach Downloads', () => {
     expect(on('Mozilla/5.0 (Linux; Android 14; Redmi Pad SE)'))
-      .toBe('Backups are in Downloads. If you do not see them, tap ☰, then Downloads.');
+      .toBe('To look for a backup in Downloads, tap ☰, then Downloads.');
+  });
+
+  it('keeps the result of a save above that help, next to the buttons', () => {
+    const agent = vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue('Android 14');
+    const el = renderBackupPanel({ onBackup: vi.fn(), onRestore: vi.fn() });
+    agent.mockRestore();
+    expect(el.querySelector('.backup-note').nextElementSibling.className).toBe('backup-find');
   });
 
   it('shows no such help elsewhere', () => {

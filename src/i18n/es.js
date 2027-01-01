@@ -158,9 +158,10 @@ export const es = {
   'backup.save': 'Guardar una copia',
   'backup.ready': 'Copia lista.',
   'backup.saved': 'Copia guardada en Descargas: {name}',
+  'backup.sharedOnly': 'No se ha podido guardar en Descargas. Comprueba que ha llegado a la aplicación que elegiste.',
   'backup.failed': 'No se ha podido guardar la copia. Inténtalo otra vez.',
   'backup.restore': 'Recuperar una copia',
-  'backup.find': 'Las copias están en Descargas. Si no las ves, toca ☰ y luego Descargas.',
+  'backup.find': 'Para buscar una copia en Descargas, toca ☰ y luego Descargas.',
 
   'recovery.title': '¡Vaya!',
   'recovery.lead': 'No hemos podido abrir tu partida. Puedes recuperar una copia o empezar una partida nueva. Tu partida de antes se queda guardada pase lo que pase.',
